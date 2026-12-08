@@ -109,14 +109,24 @@
     },
   );
 
-  /** FileExplorer 请求导航到目标目录：写入路由，由上面的 watch 统一加载。 */
+  /**
+   * FileExplorer 请求导航到目标目录：写入路由，由上面的 watch 统一加载。
+   *
+   * URL 与列表并不总是同步：侧边栏的 RouterLink 指向裸 `/home`，从其它页面切回主页时
+   * fid 会被丢掉，而 KeepAlive 保留了上次浏览的目录。此时若目标恰好是根目录，URL 与
+   * 目标一致，push 不会产生路由变化，watch 也就不会触发（请求发不出去），
+   * 因此需要直接驱动列表加载。
+   */
   const handleExplorerNavigate = (targetCid: string) => {
-    if (String(route.query.fid ?? '0') === targetCid) return;
+    if (String(route.query.fid ?? '0') === targetCid) {
+      if (String(cid.value ?? '0') !== targetCid) explorerRef.value?.navigate(targetCid);
+      return;
+    }
 
     const query = { ...route.query };
     if (targetCid === '0') delete query.fid;
     else query.fid = targetCid;
-    router.push({ name: 'Home', query });
+    void router.push({ name: 'Home', query });
   };
 
   // ============ 打开文件 ============
