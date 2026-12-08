@@ -26,23 +26,23 @@ name = "oof_plus_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2.7.3", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
-tauri = { version = "2.12.4", features = [
+tauri = { version = "2.13.0", features = [
   "devtools",
   "protocol-asset",
   "tray-icon",
   "image-png",
 ] }
-tauri-plugin-opener = "2.7.2"
+tauri-plugin-opener = "2.7.3"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
-tauri-plugin-http = "2.8.3"
-tauri-plugin-dialog = "2.8.3"
+tauri-plugin-http = "2.10.0"
+tauri-plugin-dialog = "2.9.0"
 tauri-plugin-pinia = "5.0.2"
 ali-oss-rs = "0.3.1"
-fs4 = { version = "1.1.0", features = ["sync"] }
+fs4 = { version = "1.1.1", features = ["sync"] }
 sha1 = "0.11.0"
 # socks feature 让下载 / 更新代理支持 socks4 / socks5 协议。
 reqwest = { version = "0.13.5", features = ["stream", "socks"] }
@@ -54,21 +54,21 @@ reqwest-0-12 = { package = "reqwest", version = "0.12", features = [
 ], default-features = false }
 futures-util = "0.3.34"
 thiserror = "2.0.21"
-tokio = { version = "1.53.3", features = ["full"] }
-uuid = { version = "1.28.0", features = ["v4"] }
-log = "0.4.34"
-tauri-plugin-log = "2.10.1"
-chrono = "0.4.45"
-rusqlite = { version = "0.40.2", features = ["bundled"] }
+tokio = { version = "1.54.1", features = ["full"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+log = "0.4.35"
+tauri-plugin-log = "2.10.2"
+jiff = "1.1.0"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
-tauri-plugin-single-instance = "2.5.4"
-tauri-plugin-updater = "2.14.0"
-tauri-plugin-window-state = "2.5.0"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-updater = "2.14.1"
+tauri-plugin-window-state = "2.5.1"
 tauri-plugin-process = "2.4.0"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 winreg = "0.56.0"
 
 [target.'cfg(not(target_os = "windows"))'.dependencies]
-skrifa = "0.48.0"
+skrifa = "0.50.0"

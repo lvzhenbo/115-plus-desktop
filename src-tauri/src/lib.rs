@@ -29,7 +29,7 @@
 
 use std::sync::Arc;
 
-use chrono::Local;
+use jiff::ZonedDateTime;
 use serde::Deserialize;
 use tauri::{AppHandle, Manager, RunEvent, WindowEvent};
 use tauri_plugin_log::{RotationStrategy, Target, TargetKind, TimezoneStrategy};
@@ -109,7 +109,9 @@ fn bind_log_level_to_setting_store<R: tauri::Runtime, M: Manager<R>>(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 #[allow(deprecated)]
 pub fn run() {
-    let log_file_name = Local::now().format("%Y-%m-%d_%H-%M-%S").to_string();
+    let log_file_name = ZonedDateTime::now()
+        .strftime("%Y-%m-%d_%H-%M-%S")
+        .to_string();
 
     tauri::Builder::default()
         // ---- 插件注册 ----

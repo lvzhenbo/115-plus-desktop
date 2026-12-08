@@ -15,7 +15,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use chrono::DateTime;
+use jiff::Timestamp;
 use log::{error, info, warn};
 use serde::Deserialize;
 use tauri::async_runtime::JoinHandle;
@@ -1287,9 +1287,11 @@ async fn execute_oss_upload(
                 detail: err.to_string(),
             })?;
 
-        let token_expiration_ms = DateTime::parse_from_rfc3339(&token.expiration)
+        let token_expiration_ms = token
+            .expiration
+            .parse::<Timestamp>()
             .ok()
-            .map(|dt| dt.timestamp_millis() as u64);
+            .map(|ts| ts.as_millisecond() as u64);
 
         if token_attempt > 0 {
             if let Some(latest_task) = get_existing_task(db, &pending.id).await {
